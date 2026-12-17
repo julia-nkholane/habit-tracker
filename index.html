@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F2EA" />
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="token.css" />
+    <link rel="stylesheet" href="component.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Geist+Mono:wght@400&family=Geist:wght@400;500;600&family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="cg-top">
+      <a class="cg-shop" href="#today" aria-label="Daybook home">
+        <span class="habit-logo" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M4 10.5 8 14l8-9"></path></svg>
+        </span>
+        <span>Daybook</span>
+      </a>
+      <button
+        class="cg-menu"
+        id="menu"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="side"
+      >
+        <svg class="cg-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M3 5.5h12M3 9h12M3 12.5h12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cg-desk">
+      <div class="cg-window habit-window">
+        <aside
+          class="cg-side habit-side"
+          id="side"
+          aria-label="Daybook navigation"
+        >
+          <div class="cg-side__in">
+            <a class="cg-shop" href="#today">
+              <span class="habit-logo" aria-hidden="true">
+                <svg viewBox="0 0 20 20">
+                  <path d="M4 10.5 8 14l8-9"></path>
+                </svg>
+              </span>
+              <span>Daybook</span>
+            </a>
+            <p class="habit-side__intro">
+              Small routines, kept one day at a time.
+            </p>
+            <nav aria-label="Main navigation">
+              <a class="cg-side__link" href="#today" aria-current="page">
+                <span aria-hidden="true">◷</span><span>Today</span>
+              </a>
+              <a class="cg-side__link" href="#rhythm">
+                <span aria-hidden="true">▦</span><span>Your week</span>
+              </a>
+            </nav>
+            <section class="habit-side__summary" aria-label="Streak summary">
+              <span>Longest current streak</span>
+              <strong id="best-streak">0 days</strong>
+              <small id="streak-caption"
+                >Keep showing up, one check at a time.</small
+              >
+            </section>
+          </div>
+        </aside>
+
+        <main class="cg-sheet habit-sheet" id="today">
+          <div class="cg-bar habit-bar">
+            <span class="cg-mono">A little progress, every day</span>
+            <span id="saved-status" aria-live="polite"
+              >Saved on this device</span
+            >
+            <button
+              class="cg-btn habit-theme-toggle"
+              id="theme-toggle"
+              type="button"
+              aria-pressed="false"
+            >
+              ◐ Dark mode
+            </button>
+          </div>
+
+          <div class="habit-content">
+            <header class="habit-heading">
+              <h1>Today’s habits</h1>
+              <div class="day-switcher" aria-label="Choose a day">
+                <button
+                  id="previous-day"
+                  type="button"
+                  aria-label="Previous day"
+                >
+                  <svg viewBox="0 0 18 18" aria-hidden="true">
+                    <path d="m11 4-5 5 5 5"></path>
+                  </svg>
+                </button>
+                <div class="day-switcher__label" aria-live="polite">
+                  <strong id="selected-date">Today</strong>
+                  <small id="selected-date-full"></small>
+                </div>
+                <button id="next-day" type="button" aria-label="Next day">
+                  <svg viewBox="0 0 18 18" aria-hidden="true">
+                    <path d="m7 4 5 5-5 5"></path>
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <section class="today-card" aria-label="Daily progress">
+              <div>
+                <h2 id="progress-message">A fresh day to begin</h2>
+                <p id="progress-detail">Each small check adds up.</p>
+              </div>
+              <div
+                class="progress-count"
+                id="progress-count"
+                aria-live="polite"
+              >
+                0/0
+              </div>
+              <div
+                class="progress-track"
+                role="progressbar"
+                id="progress-bar"
+                aria-label="Habits completed today"
+                aria-valuemin="0"
+                aria-valuemax="0"
+                aria-valuenow="0"
+              >
+                <span id="progress-fill"></span>
+              </div>
+            </section>
+
+            <section aria-label="Daily habit checklist">
+              <div id="habit-list" class="habit-list" aria-live="polite"></div>
+              <div class="habit-actions" id="habit-actions">
+                <p id="habit-hint">Your check-ins stay on this device.</p>
+                <button
+                  class="cg-btn cg-btn--accent habit-add"
+                  id="add-open"
+                  type="button"
+                >
+                  <span aria-hidden="true">＋</span> Add a habit
+                </button>
+              </div>
+            </section>
+
+            <section
+              class="cg-panel week-panel"
+              id="rhythm"
+              aria-labelledby="week-title"
+            >
+              <div class="week-panel__head">
+                <h2 class="cg-h3" id="week-title">Your week</h2>
+                <p id="week-caption">A gentle look at your recent rhythm.</p>
+              </div>
+              <div
+                class="week-overview"
+                id="week-overview"
+                aria-label="Weekly completion"
+              ></div>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <footer class="cg-foot">
+        <span>Daybook, your habits at your own pace.</span>
+        <span>Made by Julia Maswanganye.</span>
+      </footer>
+    </div>
+
+    <dialog class="cg-dialog" id="habit-dialog" aria-labelledby="dialog-title">
+      <div class="cg-dialog__in">
+        <div class="cg-dialog__head">
+          <div>
+            <h2 id="dialog-title">Add a habit</h2>
+            <p>Choose something small you can come back to.</p>
+          </div>
+          <button
+            class="cg-btn cg-btn--bare cg-btn--icon"
+            type="button"
+            data-close-dialog
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <form class="habit-form" id="habit-form">
+          <label class="cg-field">
+            <span>Habit name</span>
+            <input
+              class="cg-input"
+              type="text"
+              name="name"
+              maxlength="48"
+              required
+              placeholder="For example, read a few pages"
+              autocomplete="off"
+            />
+          </label>
+          <label class="cg-field">
+            <span>A gentle reminder (optional)</span>
+            <input
+              class="cg-input"
+              type="text"
+              name="note"
+              maxlength="70"
+              placeholder="After breakfast"
+            />
+          </label>
+          <div class="habit-form__end">
+            <button class="cg-btn" type="button" data-close-dialog>
+              Cancel
+            </button>
+            <button class="cg-btn cg-btn--ink" type="submit">Save habit</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <div class="cg-toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript>
+      <p style="padding: 24px; text-align: center">
+        Daybook needs JavaScript to keep track of your habits.
+      </p>
+    </noscript>
+  </body>
+</html>

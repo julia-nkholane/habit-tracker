@@ -1,0 +1,83 @@
+/*
+  Calico Grid: tokens
+  Feel: a maker's desk. Graph paper, cut cloth with frayed edges, a white schedule laid on top,
+  a narrow old-style serif for what things are called and a marker hand for what to remember.
+  Fonts: https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Geist+Mono:wght@400&family=Geist:wght@400;500;600&family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;1,400&display=swap
+*/
+:root {
+  /* Surfaces */
+  --cg-paper: #f5f2ea; /* the desk: every page background */
+  --cg-tray: #efebe0; /* sidebar, wells, the filter bar's edge */
+  --cg-sheet: #fffefb; /* the schedule, cards, dialogs */
+  --cg-grid: #e5e0d3; /* graph-paper lines */
+  --cg-line: #ded8ca; /* borders of cards, rows and fields */
+  --cg-line-strong: #8c8678; /* borders of inputs and checkboxes */
+
+  /* Ink */
+  --cg-ink: #1c1a17;
+  --cg-soft: #676256; /* labels, captions, secondary text */
+
+  /* Cloth and notes */
+  --cg-denim: #33588f; /* links, focus, the today line's partner */
+  --cg-rust: #b5442e; /* late, short, delete */
+  --cg-butter: #f8ee9b; /* sticky note */
+  --cg-rose: #f6bfcb; /* second sticky note */
+  --cg-note-ink: #2b2513;
+
+  /* The one accent: the New button, the current tab, ticks. Settings swaps it */
+  --cg-accent: #b4ebcb;
+  --cg-accent-deep: #1e6b45;
+
+  /* Stages, pale to done */
+  --cg-stage-0: #a9a294;
+  --cg-stage-1: #e3b93a;
+  --cg-stage-2: #de7f4e;
+  --cg-stage-3: #4d7bc4;
+  --cg-stage-4: #2f9a68;
+  --cg-stage-5: #1c1a17;
+
+  /* Type */
+  --cg-serif: "Libre Caslon Condensed", "Times New Roman", serif;
+  --cg-sans: Geist, "Helvetica Neue", Arial, sans-serif;
+  --cg-mono: "Geist Mono", Menlo, monospace;
+  --cg-hand: "Covered By Your Grace", "Marker Felt", cursive;
+  --cg-text-hero: clamp(42px, 5.4vw, 76px);
+  --cg-text-title: 30px;
+  --cg-text-h3: 22px;
+  --cg-text-body: 14px;
+  --cg-text-small: 12.5px;
+  --cg-text-label: 11.5px;
+  --cg-text-hand: 25px;
+
+  /* Shape */
+  --cg-r-s: 6px;
+  --cg-r-m: 8px;
+  --cg-r-l: 12px;
+  --cg-r-xl: 16px;
+  --cg-lift: 0 1px 2px rgba(28, 26, 23, 0.07);
+  --cg-lift-2:
+    0 1px 1px rgba(28, 26, 23, 0.05), 0 10px 28px -8px rgba(28, 26, 23, 0.18);
+  --cg-lift-note:
+    0 1px 1px rgba(28, 26, 23, 0.12), 0 12px 18px -10px rgba(28, 26, 23, 0.35);
+
+  /* Space */
+  --cg-1: 4px;
+  --cg-2: 8px;
+  --cg-3: 12px;
+  --cg-4: 16px;
+  --cg-5: 24px;
+  --cg-6: 36px;
+  --cg-7: 56px;
+}
+[data-accent="coral"] {
+  --cg-accent: #fbc6b4;
+  --cg-accent-deep: #9a3a1e;
+}
+[data-accent="sky"] {
+  --cg-accent: #bfe0f2;
+  --cg-accent-deep: #1f5878;
+}
+[data-accent="butter"] {
+  --cg-accent: #f8e77e;
+  --cg-accent-deep: #6f5a00;
+}
